@@ -6,11 +6,13 @@ import { StorageManager } from '../storage/StorageManager';
 import { LevelManager, type LevelSummary } from '../managers/LevelManager';
 import { CocosJsonResourceLoader } from '../utils/JsonResourceLoader';
 
+
 /**
  * 对局应用层入口。它连接关卡、纯逻辑核心和存档，但不负责节点绘制。
  */
 export class GameManager {
     private static active: GameManager | null = null;
+    private static initPromise: Promise<GameManager> | null = null;
 
     private nextId: string | null = null;
 
@@ -20,12 +22,25 @@ export class GameManager {
         if (GameManager.active !== null) {
             return GameManager.active;
         }
+        // 用 Promise 做单例锁：并发调用（选关页刷新 + 进入对局）不会重复初始化出多份存档
+        if (GameManager.initPromise !== null) {
+            return GameManager.initPromise;
+        }
 
-        const storage = new StorageManager(new CocosLocalStorage());
-        const levels = new LevelManager(storage, new CocosJsonResourceLoader());
-        await levels.initialize();
-        GameManager.active = new GameManager(levels);
-        return GameManager.active;
+        GameManager.initPromise = (async () => {
+            const storage = new StorageManager(new CocosLocalStorage());
+            const levels = new LevelManager(storage, new CocosJsonResourceLoader());
+            await levels.initialize();
+            GameManager.active = new GameManager(levels);
+            return GameManager.active;
+        })();
+
+        try {
+            return await GameManager.initPromise;
+        } catch (error) {
+            GameManager.initPromise = null;
+            throw error;
+        }
     }
 
     public static get instance(): GameManager {
@@ -60,6 +75,18 @@ export class GameManager {
         return this.levels.unlockedLevels;
     }
 
+    public get allLevels(): readonly LevelSummary[] {
+        return this.levels.allLevels;
+    }
+
+    public isLevelUnlocked(levelId: string): boolean {
+        return this.levels.isLevelUnlocked(levelId);
+    }
+
+    public getLevelStars(levelId: string): number {
+        return this.levels.getLevelProgress(levelId)?.stars ?? 0;
+    }
+
     public checkMove(arrowId: string): MoveCheck {
         return this.game.checkMove(arrowId);
     }
@@ -79,8 +106,28 @@ export class GameManager {
         this.game.registerBlocked(arrowId, reason);
     }
 
-    public useHint(): string | null {
-        return this.game.useHint();
+    public useHint(previousId: string | null = null): string | null {
+        return this.game.useHint(previousId);
+    }
+
+    /** 爆破结算：把路径上的箭头一并清除，返回清除数量。 */
+    public applyBlast(targetIds: readonly string[]): number {
+        return this.game.applyBlast(targetIds);
+    }
+
+    /** 橡皮擦：把指定箭头涂成爆破箭头。 */
+    public useEraser(arrowId: string): boolean {
+        return this.game.useEraser(arrowId);
+    }
+
+    /** 魔力棒预览：返回随机三支目标 id，不消耗道具、不修改状态。 */
+    public peekWandTargets(): string[] {
+        return this.game.peekWandTargets();
+    }
+
+    /** 魔力棒：消除三支箭头；传入预设 id 时按预览结果消除。 */
+    public useWand(presetIds?: readonly string[]): string[] {
+        return this.game.useWand(presetIds);
     }
 
     public reset(): void {

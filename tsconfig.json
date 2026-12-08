@@ -1,12 +1,14 @@
 {
+  /* Base configuration. Do not edit this field. */
   "extends": "./temp/tsconfig.cocos.json",
+
+  /* Add your custom configuration here. */
   "compilerOptions": {
-    "strict": true,
-    "noImplicitOverride": true,
-    "noUncheckedIndexedAccess": false,
-    "useDefineForClassFields": false
-  },
-  "include": [
-    "assets/**/*.ts"
-  ]
+    "strict": false,
+    "ignoreDeprecations": "6.0",
+    /* 与 Cocos 生成的配置保持一致，写成 node 才能正确解析 '../core' 这类目录导入 */
+    "moduleResolution": "node",
+    /* 补上 ES2020 类型库，否则 includes / Object.entries 会在 VS Code 里标红 */
+    "lib": ["ES2020", "DOM"]
+  }
 }

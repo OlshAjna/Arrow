@@ -1,21 +1,37 @@
-# Cocos Creator generated content
-library/
-local/
-temp/
-profiles/
-build/
-native/
 
-# Dependencies and editor state
+#///////////////////////////
+# Cocos Creator 3D Project
+#///////////////////////////
+library/
+temp/
+local/
+build/
+profiles/
+native
+#//////////////////////////
+# NPM
+#//////////////////////////
 node_modules/
+
+#//////////////////////////
+# VSCode
+#//////////////////////////
 .vscode/
+
+#//////////////////////////
+# WebStorm
+#//////////////////////////
 .idea/
+
+# Local source snapshots kept outside the canonical project
+/NewProject/
+/other member/
+
 *.log
 
-# OS files
-.DS_Store
-Thumbs.db
+# Generated test compiler output
+/_verify/core/
+/_verify/storage/
 
-# Local test output
-coverage/
-test-results/
+# Generated text preview
+/_tools/preview.txt

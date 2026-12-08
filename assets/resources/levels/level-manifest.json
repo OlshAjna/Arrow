@@ -2,16 +2,52 @@
   "version": 1,
   "levels": [
     {
-      "levelId": "iter3-demo-01",
+      "levelId": "tutorial-basic-01",
       "order": 1,
-      "name": "第一关 · 先看出口",
+      "name": "第一关 · 教学",
       "resource": "levels/level-001"
     },
     {
-      "levelId": "long-maze-01",
+      "levelId": "tutorial-special-02",
       "order": 2,
-      "name": "长线迷宫 · 第 1 关",
+      "name": "第二关 · 教学",
       "resource": "levels/level-002"
+    },
+    {
+      "levelId": "shape-frame-01",
+      "order": 3,
+      "name": "第三关 · 方框",
+      "resource": "levels/level-003"
+    },
+    {
+      "levelId": "shape-heart-02",
+      "order": 4,
+      "name": "第四关 · 心形",
+      "resource": "levels/level-004"
+    },
+    {
+      "levelId": "shape-star-03",
+      "order": 5,
+      "name": "第五关 · 星星",
+      "resource": "levels/level-005"
+    },
+    {
+      "levelId": "shape-tree-04",
+      "order": 6,
+      "name": "第六关 · 小树",
+      "resource": "levels/level-006"
+    },
+    {
+      "levelId": "shape-fish-05",
+      "order": 7,
+      "name": "第七关 · 小鱼",
+      "resource": "levels/level-007"
+    },
+    {
+      "levelId": "shape-maze-06",
+      "order": 8,
+      "name": "第八关 · 迷宫",
+      "resource": "levels/level-008"
     }
   ]
 }

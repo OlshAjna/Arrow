@@ -4,7 +4,8 @@
  */
 
 export type Direction = 'up' | 'right' | 'down' | 'left';
-export type ArrowType = 'normal' | 'fixed' | 'reverse';
+/** normal：普通；fixed：固定不可动；reverse：反向；bomb：爆破（可清空整条路径）。 */
+export type ArrowType = 'normal' | 'fixed' | 'reverse' | 'bomb';
 export type GameStatus = 'playing' | 'won' | 'lost';
 
 export interface Vec2 {
@@ -47,6 +48,12 @@ export interface WallConfig {
   height: number;
 }
 
+/** 开局引导：进入关卡时用弹窗说明玩法或特殊箭头，可缺省。 */
+export interface LevelIntro {
+  title: string;
+  message: string;
+}
+
 export interface LevelConfig {
   id: string;
   name: string;
@@ -54,6 +61,12 @@ export interface LevelConfig {
   height: number;
   lives: number;
   hints: number;
+  /** 橡皮擦数量：把一个任意箭头变成爆破箭头。缺省 0。 */
+  erasers?: number;
+  /** 魔力棒数量：随机消除场上三个箭头。缺省 0。 */
+  wands?: number;
+  /** 可选：开局教学引导弹窗。 */
+  intro?: LevelIntro;
   arrows: ArrowConfig[];
   walls: WallConfig[];
 }
@@ -65,7 +78,7 @@ export interface RayHit {
   targetKind: 'wall' | 'arrow';
 }
 
-export type MoveKind = 'clear' | 'blocked' | 'fixed';
+export type MoveKind = 'clear' | 'blocked' | 'fixed' | 'bomb';
 
 export interface MoveCheck {
   kind: MoveKind;
@@ -74,6 +87,8 @@ export interface MoveCheck {
   /** clear：到出界点的距离；blocked：到阻挡物的距离；fixed：0。 */
   distance: number;
   hit?: RayHit;
+  /** bomb：本次爆破会一起清除的箭头 id（不含自己）。 */
+  targets?: string[];
 }
 
 export interface GameSnapshot {
@@ -81,6 +96,8 @@ export interface GameSnapshot {
   lives: number;
   maxLives: number;
   hints: number;
+  erasers: number;
+  wands: number;
   remainingMovable: number;
   totalMovable: number;
   message: string;

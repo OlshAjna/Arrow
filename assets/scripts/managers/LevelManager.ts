@@ -1,9 +1,8 @@
-import { GameCore } from '../core/game-core';
-import { validateLevel } from '../core/level-validation';
-import type { LevelConfig } from '../core/types';
+import { GameCore, validateLevel, type LevelConfig } from '../core';
 import type { LevelProgress } from '../storage/SaveData';
 import { StorageManager } from '../storage/StorageManager';
 import type { JsonAssetLoader } from '../utils/JsonResourceLoader';
+
 
 export interface LevelSummary {
     levelId: string;
@@ -117,6 +116,13 @@ export class LevelManager {
         return this.manifest.levels
             .filter((summary) => this.storage.isOrderUnlocked(summary.order))
             .map((summary) => ({ ...summary }));
+    }
+
+    public get allLevels(): readonly LevelSummary[] {
+        if (this.manifest === null) {
+            return [];
+        }
+        return this.manifest.levels.map((summary) => ({ ...summary }));
     }
 
     private getInitialSummary(): LevelSummary {
