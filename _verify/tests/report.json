@@ -1,0 +1,401 @@
+{
+  "generatedAt": "2026-12-08T13:50:06.448Z",
+  "results": [
+    {
+      "name": "八关端到端通关",
+      "tests": [
+        {
+          "name": "第 1 关通过公开 API 玩到 won",
+          "ok": true
+        },
+        {
+          "name": "第 2 关通过公开 API 玩到 won",
+          "ok": true
+        },
+        {
+          "name": "第 3 关通过公开 API 玩到 won",
+          "ok": true
+        },
+        {
+          "name": "第 4 关通过公开 API 玩到 won",
+          "ok": true
+        },
+        {
+          "name": "第 5 关通过公开 API 玩到 won",
+          "ok": true
+        },
+        {
+          "name": "第 6 关通过公开 API 玩到 won",
+          "ok": true
+        },
+        {
+          "name": "第 7 关通过公开 API 玩到 won",
+          "ok": true
+        },
+        {
+          "name": "第 8 关通过公开 API 玩到 won",
+          "ok": true
+        }
+      ],
+      "pass": 8,
+      "fail": 0
+    },
+    {
+      "name": "失败路径",
+      "tests": [
+        {
+          "name": "双向对堵、1 条命时玩到 lost",
+          "ok": true
+        }
+      ],
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "道具介入流程",
+      "tests": [
+        {
+          "name": "先用提示/橡皮擦/魔力棒，再通关星星关",
+          "ok": true
+        }
+      ],
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "rayAABB 射线与包围盒",
+      "tests": [
+        {
+          "name": "水平射线从左侧命中，返回入射距离",
+          "ok": true
+        },
+        {
+          "name": "射线偏离盒子，返回 null",
+          "ok": true
+        },
+        {
+          "name": "起点在盒内，返回 0",
+          "ok": true
+        },
+        {
+          "name": "竖直射线命中盒子顶边",
+          "ok": true
+        },
+        {
+          "name": "射线背向盒子，返回 null",
+          "ok": true
+        }
+      ],
+      "pass": 5,
+      "fail": 0
+    },
+    {
+      "name": "checkMove 阻挡判定",
+      "tests": [
+        {
+          "name": "路径被另一支箭头挡住 → blocked，距离等于到其包围盒",
+          "ok": true
+        },
+        {
+          "name": "无阻挡路径 → clear",
+          "ok": true
+        },
+        {
+          "name": "墙体优先作为阻挡物",
+          "ok": true
+        },
+        {
+          "name": "折线箭头自身末段不会自撞",
+          "ok": true
+        }
+      ],
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "name": "爆破箭头遇墙",
+      "tests": [
+        {
+          "name": "墙前目标被收集，墙后目标不穿越",
+          "ok": true
+        }
+      ],
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "固定与反向箭头",
+      "tests": [
+        {
+          "name": "固定箭头 checkMove 返回 fixed 且距离 0",
+          "ok": true
+        },
+        {
+          "name": "反向箭头实际移动方向与外观相反",
+          "ok": true
+        }
+      ],
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "name": "清除与胜利",
+      "tests": [
+        {
+          "name": "commitClear 删除箭头，最后一支清除后判 won",
+          "ok": true
+        },
+        {
+          "name": "对已死亡箭头 commitClear 返回 false",
+          "ok": true
+        }
+      ],
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "name": "爆破结算",
+      "tests": [
+        {
+          "name": "applyBlast 只移除存活目标并返回数量",
+          "ok": true
+        }
+      ],
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "扣命与失败",
+      "tests": [
+        {
+          "name": "registerBlocked 扣 1 命，1 条命时直接 lost",
+          "ok": true
+        },
+        {
+          "name": "非终局扣命后仍为 playing",
+          "ok": true
+        },
+        {
+          "name": "游戏结束后 registerBlocked 不再生效",
+          "ok": true
+        }
+      ],
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "name": "重置与快照",
+      "tests": [
+        {
+          "name": "reset 恢复全部箭头、生命与道具",
+          "ok": true
+        },
+        {
+          "name": "snapshot 字段与当前状态一致",
+          "ok": true
+        }
+      ],
+      "pass": 2,
+      "fail": 0
+    },
+    {
+      "name": "validateLevel 非法配置",
+      "tests": [
+        {
+          "name": "缺少 id",
+          "ok": true
+        },
+        {
+          "name": "width 非正数",
+          "ok": true
+        },
+        {
+          "name": "lives 非正整数",
+          "ok": true
+        },
+        {
+          "name": "hints 为负数",
+          "ok": true
+        },
+        {
+          "name": "箭头 id 重复",
+          "ok": true
+        },
+        {
+          "name": "锚点超出棋盘",
+          "ok": true
+        },
+        {
+          "name": "方向非法",
+          "ok": true
+        },
+        {
+          "name": "全部是固定箭头（无可移动）",
+          "ok": true
+        },
+        {
+          "name": "箭头锚点落在墙体内",
+          "ok": true
+        }
+      ],
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "真实关卡与清单",
+      "tests": [
+        {
+          "name": "清单包含 8 个关卡且顺序唯一",
+          "ok": true
+        },
+        {
+          "name": "level-001 通过校验且 id 与清单一致",
+          "ok": true
+        },
+        {
+          "name": "level-002 通过校验且 id 与清单一致",
+          "ok": true
+        },
+        {
+          "name": "level-003 通过校验且 id 与清单一致",
+          "ok": true
+        },
+        {
+          "name": "level-004 通过校验且 id 与清单一致",
+          "ok": true
+        },
+        {
+          "name": "level-005 通过校验且 id 与清单一致",
+          "ok": true
+        },
+        {
+          "name": "level-006 通过校验且 id 与清单一致",
+          "ok": true
+        },
+        {
+          "name": "level-007 通过校验且 id 与清单一致",
+          "ok": true
+        },
+        {
+          "name": "level-008 通过校验且 id 与清单一致",
+          "ok": true
+        }
+      ],
+      "pass": 9,
+      "fail": 0
+    },
+    {
+      "name": "首次运行与坏档兜底",
+      "tests": [
+        {
+          "name": "无存档时返回默认数据",
+          "ok": true
+        },
+        {
+          "name": "JSON 解析失败时静默回退默认档",
+          "ok": true
+        },
+        {
+          "name": "结构缺失/类型错误逐字段回退",
+          "ok": true
+        }
+      ],
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "name": "normalize 保留合法数据",
+      "tests": [
+        {
+          "name": "合法解锁进度与设置被保留",
+          "ok": true
+        }
+      ],
+      "pass": 1,
+      "fail": 0
+    },
+    {
+      "name": "写入流程",
+      "tests": [
+        {
+          "name": "updateSettings 合并并持久化",
+          "ok": true
+        },
+        {
+          "name": "recordLevelCompletion 写入通关记录",
+          "ok": true
+        },
+        {
+          "name": "setMaxUnlockedOrder 单调不减",
+          "ok": true
+        },
+        {
+          "name": "data 返回克隆，外部修改不影响内部",
+          "ok": true
+        }
+      ],
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "name": "提示道具",
+      "tests": [
+        {
+          "name": "返回可清除箭头并消耗一次",
+          "ok": true
+        },
+        {
+          "name": "连点提示优先换成另一支箭头",
+          "ok": true
+        },
+        {
+          "name": "无可清除箭头时返回 null 且不消耗",
+          "ok": true
+        }
+      ],
+      "pass": 3,
+      "fail": 0
+    },
+    {
+      "name": "橡皮擦",
+      "tests": [
+        {
+          "name": "把普通箭头改成爆破箭头并消耗",
+          "ok": true
+        },
+        {
+          "name": "固定箭头也能被涂改，涂改后可移动",
+          "ok": true
+        },
+        {
+          "name": "对爆破箭头使用返回 false，不消耗",
+          "ok": true
+        },
+        {
+          "name": "数量为 0 时返回 false",
+          "ok": true
+        }
+      ],
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "name": "魔力棒",
+      "tests": [
+        {
+          "name": "预览目标与实际消除目标一致",
+          "ok": true
+        },
+        {
+          "name": "场上不足 3 支时按实际数量返回",
+          "ok": true
+        }
+      ],
+      "pass": 2,
+      "fail": 0
+    }
+  ],
+  "pass": 65,
+  "fail": 0,
+  "total": 65
+}

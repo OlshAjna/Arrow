@@ -4,7 +4,8 @@ import type { ArrowConfig, ArrowType, Direction, Rect, Vec2 } from './types';
 
 export abstract class ArrowBase {
   readonly id: string;
-  readonly type: ArrowType;
+  /** 可被橡皮擦改写：普通箭头被涂成爆破箭头。 */
+  type: ArrowType;
   readonly layer: number;
   readonly bend: -1 | 0 | 1;
   /** 外观锚点；受阻退回时不允许修改。 */
@@ -97,12 +98,28 @@ export class ReverseArrow extends ArrowBase {
   }
 }
 
+/**
+ * 爆破箭头：点击后沿指向方向炸开，清除整条路径上的所有箭头（墙体视为障碍，炸不过去）。
+ * 它自己同样会飞离棋盘。
+ */
+export class BombArrow extends ArrowBase {
+  constructor(config: ArrowConfig) {
+    super(config, 'bomb');
+  }
+
+  get movable(): boolean {
+    return true;
+  }
+}
+
 export function createArrow(config: ArrowConfig): ArrowBase {
   switch (config.type ?? 'normal') {
     case 'fixed':
       return new FixedArrow(config);
     case 'reverse':
       return new ReverseArrow(config);
+    case 'bomb':
+      return new BombArrow(config);
     case 'normal':
     default:
       return new NormalArrow(config);

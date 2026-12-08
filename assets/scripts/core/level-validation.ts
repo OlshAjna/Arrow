@@ -20,6 +20,12 @@ export function validateLevel(level: LevelConfig): void {
   if (!Number.isFinite(level.height) || level.height <= 0) throw new LevelValidationError('level.height 必须大于 0');
   if (!Number.isInteger(level.lives) || level.lives <= 0) throw new LevelValidationError('lives 必须为正整数');
   if (!Number.isInteger(level.hints) || level.hints < 0) throw new LevelValidationError('hints 不能为负数');
+  if (level.erasers !== undefined && (!Number.isInteger(level.erasers) || level.erasers < 0)) {
+    throw new LevelValidationError('erasers 不能为负数');
+  }
+  if (level.wands !== undefined && (!Number.isInteger(level.wands) || level.wands < 0)) {
+    throw new LevelValidationError('wands 不能为负数');
+  }
   if (!Array.isArray(level.arrows) || level.arrows.length === 0) throw new LevelValidationError('至少需要一支箭头');
 
   const ids = new Set<string>();
@@ -41,7 +47,7 @@ export function validateLevel(level: LevelConfig): void {
     if (!['up', 'right', 'down', 'left'].includes(arrow.dir)) {
       throw new LevelValidationError(`${arrow.id} 方向非法`);
     }
-    if (arrow.type && !['normal', 'fixed', 'reverse'].includes(arrow.type)) {
+    if (arrow.type && !['normal', 'fixed', 'reverse', 'bomb'].includes(arrow.type)) {
       throw new LevelValidationError(`${arrow.id} 类型非法`);
     }
     if (arrow.bend !== undefined && ![-1, 0, 1].includes(arrow.bend)) {
